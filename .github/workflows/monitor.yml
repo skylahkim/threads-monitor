@@ -1,0 +1,40 @@
+name: Threads Monitor
+
+on:
+  schedule:
+    # 매 30분마다 실행 (UTC 기준, KST = UTC+9)
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # 수동 실행 가능
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # state.json을 실행 간 유지 (cache 활용)
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: threads-state-dummy
+          restore-keys: threads-state-
+
+      - name: Run monitor
+        env:
+          THREADS_SLACK_WEBHOOK: ${{ secrets.THREADS_SLACK_WEBHOOK }}
+        run: python monitor_threads.py
+
+      - name: Save state
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: state.json
+          key: threads-state-${{ github.run_id }}
