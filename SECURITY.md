@@ -4,8 +4,8 @@
 
 If you discover a security vulnerability in this project, please report it responsibly:
 
-1. **GitHub Issues** — Open an issue at [github.com/skylahkim/threads-monitor/issues](https://github.com/skylahkim/threads-monitor/issues) describing the vulnerability.
-2. **Email** — Alternatively, contact the maintainer directly via the email listed on the [GitHub profile](https://github.com/skylahkim).
+1. **GitHub Issues** — Open an issue at [github.com/seoyeon6174/threads-monitor/issues](https://github.com/seoyeon6174/threads-monitor/issues) describing the vulnerability.
+2. **Email** — Alternatively, contact the maintainer directly via the email listed on the [GitHub profile](https://github.com/seoyeon6174).
 
 ### Important
 

@@ -14,7 +14,7 @@ No API key or login is required — it parses publicly available profile pages.
 ## Quick Start — Local
 
 ```bash
-git clone https://github.com/skylahkim/threads-monitor.git
+git clone https://github.com/seoyeon6174/threads-monitor.git
 cd threads-monitor
 pip install -r requirements.txt
 ```
